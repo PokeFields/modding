@@ -12,6 +12,7 @@ A mod is a folder, or a `.zip` of one, in the game's mods folder. Its name is th
 | `main.lua` + other `.lua` | Optional. An addon, see the API reference |
 | `assets/sprites/ui/...`, `assets/fonts/...` | Replaces the interface's own art and fonts, see Game files |
 | `monsters/...`, `items/...`, `login/background...` | Replaces monster art and cries and item icons, by id, and the login background |
+| `music/bgm/...`, `music/bbgm/...` | Replaces the game's music, track by track, see Music |
 | `l10n/<locale>/...` | Rewords the game's text in any language, or adds a language, see Text |
 | `README.txt`, `LICENSE`, ... | `.txt`, `.md` and files without an extension at the root are ignored |
 
@@ -79,7 +80,16 @@ A follower is 4 rows of square cells of 16-128 px, one row for each way it faces
 
 ## Game files
 
-Any `.png`, `.ttf`, `.otf` file under `assets/sprites/ui/` or `assets/fonts/` replaces the game's own file at the same path: the interface's art and its fonts. Images may be at most 4096x4096. Dump Resources writes every one of them, so the paths are right. Nothing else under `assets/` can be replaced: the game's own world art, sounds and music stay as they are, and clothing is never moddable.
+Any `.png`, `.ttf`, `.otf` file under `assets/sprites/ui/` or `assets/fonts/` replaces the game's own file at the same path: the interface's art and its fonts. Images may be at most 4096x4096. Dump Resources writes every one of them, so the paths are right. Nothing else under `assets/` can be replaced: the game's own world art and its sounds stay as they are, and clothing is never moddable.
+
+## Music
+
+| Path | What |
+|---|---|
+| `music/bgm/<track>.ogg` | A track of the overworld's music. `login_bgm` is the login screen's |
+| `music/bbgm/<track>.ogg` | A track of the battle music |
+
+`<track>` is the name the game gives the track, in lowercase letters, digits and `_`: Dump Resources writes `MUSIC.txt`, the path of every track. A track is an Ogg Vorbis file that loops from its end to its start. It replaces the game's track, whichever soundtrack the player picked, for you and for everyone who has the same mod.
 
 ## Text
 
@@ -125,5 +135,6 @@ Addon windows have types of their own in `hud`, so a theme can restyle them apar
 | Whole mod | 4096 MiB |
 | All scripts together | 2048 KiB |
 | One language's catalogs together | 8 MiB |
+| One music track | 32 MiB |
 
 A file that breaks a rule is skipped and reported, a catalog with anything Fluent cannot read among them; the rest of the mod still loads. Mods load in the order the Mod Management window lists them, and where two replace the same thing the lower one wins.

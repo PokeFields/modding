@@ -17,10 +17,11 @@ same mod installed will see.
 - **Item icons.**
 - **The interface**: its art, its fonts, and a theme for colours, sizes, panels and buttons.
 - **The login screen background**: an image or a looping video.
+- **Music**: any track of the overworld or battle music, one by one, whichever soundtrack you play.
 - **Addons**: [Luau](https://luau.org) scripts that read what your game knows (your party, your
   bag, battles, chat, where you are) and draw their own little windows.
 
-And what it can't: clothing, the world itself (maps, tiles, characters), sound effects and music, or
+And what it can't: clothing, the world itself (maps, tiles, characters), sound effects, or
 the layout of the game's screens. Addons can't send anything to the server, so no auto-battling,
 auto-walking or chat bots. That's on purpose, and it's why addons are allowed at all.
 
@@ -58,7 +59,6 @@ and the game will follow the link.
 | [`examples/`](examples) | Finished mods to read, try and copy from |
 | [`docs/format.md`](docs/format.md) | Every file a mod can contain, with sizes and limits |
 | [`docs/api.md`](docs/api.md) | The addon API: events, state, functions, windows |
-| [`AGENTS.md`](AGENTS.md) | Instructions for AI coding assistants, if you use one |
 
 `docs/` and the template's types file are generated from the game itself with every update, so they
 always match the version you're playing.

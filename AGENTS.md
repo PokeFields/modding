@@ -1,4 +1,4 @@
-# Notes for AI assistants writing PokeFields mods
+# Notes for writing PokeFields mods
 
 Read `docs/format.md` and `docs/api.md` before writing anything. Both are generated from the game,
 so they're complete: if a function, event or file isn't in them, it doesn't exist. Don't guess at
